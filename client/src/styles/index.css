@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f7f2e6;
+    color: #243328;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f7f2e6;
+    color: #243328;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-medium tracking-wide text-ivory transition-all duration-300 hover:bg-forest-light hover:shadow-soft focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-cream active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest/30 bg-transparent px-7 py-3.5 text-sm font-medium tracking-wide text-forest transition-all duration-300 hover:border-forest hover:bg-forest/5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-cream active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-medium tracking-wide text-forest-deep transition-all duration-300 hover:bg-gold-light hover:shadow-soft focus:outline-none focus:ring-2 focus:ring-gold active:scale-[0.98];
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-dark;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-forest/15 bg-ivory px-4 py-3 text-sm text-bark placeholder:text-bark/40 transition-colors focus:border-forest/50 focus:outline-none focus:ring-2 focus:ring-gold/25;
+  }
+
+  .glass-panel {
+    @apply border border-ivory/60 bg-ivory/75 backdrop-blur-md shadow-glass;
+  }
+
+  .editorial-container {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+}
+
+/* Subtle hero orbital ring */
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes drift-particle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(8px, -18px, 0);
+    opacity: 0.85;
+  }
+}
+
+.animate-slow-orbit {
+  animation: slow-orbit 34s linear infinite;
+}
+
+.animate-slow-orbit-reverse {
+  animation: slow-orbit 46s linear infinite reverse;
+}
+
+.animate-slow-float {
+  animation: slow-float 7.5s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift-particle 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-orbit,
+  .animate-slow-orbit-reverse,
+  .animate-slow-float,
+  .animate-drift {
+    animation: none !important;
+  }
+}
