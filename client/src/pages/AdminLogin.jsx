@@ -31,7 +31,10 @@ export default function AdminLogin() {
     setSubmitting(true);
     setError('');
     try {
-      await login({ email: email.trim(), password });
+      const adminUser = await login({ email: email.trim(), password });
+      if (!adminUser || adminUser.role !== 'ADMIN') {
+        throw new Error('Invalid email or password.');
+      }
       showToast('Welcome back to Bluecorn Admin.');
       navigate('/admin/dashboard', { replace: true });
     } catch (err) {

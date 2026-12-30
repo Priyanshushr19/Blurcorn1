@@ -17,7 +17,7 @@ export function AuthProvider({ children }) {
   const checkSession = useCallback(async () => {
     try {
       const res = await adminService.me();
-      setAdmin(res.admin || null);
+      setAdmin(res?.success && res?.admin?.role === 'ADMIN' ? res.admin : null);
     } catch {
       setAdmin(null);
     } finally {
@@ -31,6 +31,12 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (credentials) => {
     const res = await adminService.login(credentials);
+    if (!res || res.success !== true || !res.admin || res.admin.role !== 'ADMIN') {
+      throw new Error(
+        res?.message ||
+          'Unable to verify administrator login. Please check your credentials and VITE_API_URL configuration.'
+      );
+    }
     setAdmin(res.admin);
     return res.admin;
   }, []);
